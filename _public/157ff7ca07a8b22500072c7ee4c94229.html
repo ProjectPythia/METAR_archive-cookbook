@@ -1,0 +1,904 @@
+<div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewBox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewBox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: "►";
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: "▼";
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: "📂";
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: "📁";
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: "(";
+}
+
+.xr-dim-list:after {
+  content: ")";
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ",";
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.Dataset&gt; Size: 16kB
+Dimensions:            (time: 203)
+Coordinates:
+  * time               (time) datetime64[us] 2kB 2026-12-15T05:15:00 ... 2026...
+Data variables:
+    temperature        (time) float64 2kB 26.6 26.6 26.6 26.6 ... 35.6 35.6 35.6
+    dew_point          (time) float64 2kB 5.0 5.0 10.4 8.6 ... 5.0 6.8 6.8 6.8
+    relative_humidity  (time) float64 2kB 39.05 39.05 49.85 ... 29.44 29.44
+    wind_direction     (time) float64 2kB 0.0 0.0 350.0 ... 270.0 260.0 280.0
+    wind_speed         (time) float64 2kB 0.0 0.0 3.0 0.0 ... 11.0 9.0 8.0 6.0
+    wind_gust          (time) float64 2kB nan nan nan nan ... nan 15.0 nan nan
+    pressure           (time) float64 2kB 29.96 29.95 29.95 ... 30.17 30.17
+    visibility         (time) float64 2kB 10.0 10.0 10.0 10.0 ... 10.0 10.0 10.0
+    precipitation      (time) float64 2kB 0.0 0.0 0.0 0.0 ... 0.0 0.0 0.0 0.0
+Attributes:
+    station:    BDU
+    country:    US
+    timezone:   America/Denver
+    latitude:   40.0394
+    longitude:  -105.2258
+    elevation:  1612.0</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.Dataset</div></div><ul class='xr-sections'><li class='xr-section-item'><input id='section-e0d560b0-13e8-43cc-a947-392188b42fb7' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-e0d560b0-13e8-43cc-a947-392188b42fb7' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 203</li></ul></div></li><li class='xr-section-item'><input id='section-1596c140-0adf-40b1-af3f-e4a075673bfd' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1596c140-0adf-40b1-af3f-e4a075673bfd' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-0ec8bf47-e4de-4f72-860e-7dfe0e2e74d1' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-0ec8bf47-e4de-4f72-860e-7dfe0e2e74d1' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-50a4ebb4-04af-4964-8e33-ea4fa0279756' class='xr-all-data-in' type='checkbox'><label for='data-all-50a4ebb4-04af-4964-8e33-ea4fa0279756' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[us]</div><div class='xr-var-preview xr-preview'>2026-12-15T05:15:00 ... 2026-12-...</div><input id='attrs-a975a4ce-9525-4e8d-aa85-de44fec4e7e9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-a975a4ce-9525-4e8d-aa85-de44fec4e7e9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9b18ec4b-78bf-450d-ba92-665dd205c441' class='xr-var-data-in' type='checkbox'><label for='data-9b18ec4b-78bf-450d-ba92-665dd205c441' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Timestamp of each ping</dd><dt><span>standard_name</span></dt><dd>time</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2026-12-15T05:15:00.000000&#x27;, &#x27;2026-12-15T05:35:00.000000&#x27;,
+       &#x27;2026-12-15T05:55:00.000000&#x27;, ..., &#x27;2026-12-18T03:55:00.000000&#x27;,
+       &#x27;2026-12-18T04:15:00.000000&#x27;, &#x27;2026-12-18T04:35:00.000000&#x27;],
+      shape=(203,), dtype=&#x27;datetime64[us]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-c2cb53a3-e8fb-45e0-9022-29899c581f83' class='xr-section-summary-in' type='checkbox' checked /><label for='section-c2cb53a3-e8fb-45e0-9022-29899c581f83' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(9)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-73ceac65-5934-493d-b1c2-6ee425ade7f3' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-73ceac65-5934-493d-b1c2-6ee425ade7f3' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-791a0f53-e44e-4279-a0ae-188ddd514a57' class='xr-all-data-in' type='checkbox'><label for='data-all-791a0f53-e44e-4279-a0ae-188ddd514a57' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>temperature</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>26.6 26.6 26.6 ... 35.6 35.6 35.6</div><input id='attrs-196bed2e-de71-4121-bd5c-9d2f7acd781f' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-196bed2e-de71-4121-bd5c-9d2f7acd781f' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-516cd1e6-d50a-4383-b4a3-f03170fe6ea2' class='xr-var-data-in' type='checkbox'><label for='data-516cd1e6-d50a-4383-b4a3-f03170fe6ea2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Temperature in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Temperature</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>array([26.6, 26.6, 26.6, 26.6, 26.6, 24.8, 23. , 26.6, 26.6, 24.8, 26.6,
+       26.6, 23. , 21.2, 23. , 24.8, 24.8, 24.8, 23. , 23. , 23. , 23. ,
+       23. , 23. , 26.6, 24.8, 24.8, 30.2, 32. , 32. , 41. , 42.8, 46.4,
+       46.4, 48.2, 50. , 50. , 50. , 50. , 50. , 51.8, 53.6, 53.6, 53.6,
+       53.6, 55.4, 55.4, 53.6, 55.4, 55.4, 53.6, 53.6, 53.6, 51.8, 50. ,
+       46.4, 46.4, 46.4, 44.6, 44.6, 44.6, 42.8, 44.6, 44.6, 44.6, 42.8,
+       42.8, 42.8, 42.8, 42.8, 41. , 35.6, 37.4, 37.4, 37.4, 35.6, 37.4,
+       35.6, 33.8, 33.8, 35.6, 33.8, 33.8, 33.8, 33.8, 32. , 32. , 32. ,
+       32. , 32. , 32. , 32. , 32. , 32. , 32. , 32. , 32. , 32. , 32. ,
+       32. , 30.2, 30.2, 32. , 32. , 33.8, 35.6, 37.4, 37.4, 37.4, 39.2,
+       41. , 41. , 41. , 41. , 41. , 41. , 42.8, 42.8, 41. , 42.8, 42.8,
+       42.8, 42.8, 32. , 32. , 32. , 32. , 30.2, 26.6, 28.4, 28.4, 28.4,
+       28.4, 28.4, 26.6, 26.6, 23. , 23. , 23. , 23. , 23. , 23. , 21.2,
+       23. , 23. , 24.8, 23. , 24.8, 23. , 23. , 26.6, 24.8, 23. , 23. ,
+       23. , 21.2, 23. , 21.2, 23. , 21.2, 21.2, 23. , 24.8, 23. , 28.4,
+       28.4, 32. , 35.6, 37.4, 39.2, 37.4, 39.2, 39.2, 41. , 42.8, 42.8,
+       50. , 50. , 53.6, 53.6, 53.6, 53.6, 50. , 44.6, 44.6, 44.6, 44.6,
+       42.8, 42.8, 41. , 41. , 41. , 37.4, 37.4, 35.6, 35.6, 37.4, 35.6,
+       33.8, 35.6, 35.6, 35.6, 35.6])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>dew_point</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>5.0 5.0 10.4 8.6 ... 6.8 6.8 6.8</div><input id='attrs-b0c577a9-3828-4ab9-b59e-c8c86218ae7e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b0c577a9-3828-4ab9-b59e-c8c86218ae7e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d1c1cdb4-b2a4-420d-8f3f-af877235ceec' class='xr-var-data-in' type='checkbox'><label for='data-d1c1cdb4-b2a4-420d-8f3f-af877235ceec' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Dewpoint in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Dewpoint</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>array([ 5. ,  5. , 10.4,  8.6, 10.4, 12.2, 12.2, 10.4, 10.4, 12.2, 10.4,
+       10.4, 10.4, 12.2, 12.2, 14. , 12.2, 12.2, 12.2, 12.2, 14. , 15.8,
+       14. , 14. , 12.2, 14. , 12.2, 14. , 15.8, 15.8, 19.4, 19.4, 19.4,
+       19.4, 19.4, 17.6, 17.6, 17.6, 17.6, 17.6, 17.6, 17.6, 15.8, 15.8,
+       15.8, 15.8, 15.8, 15.8, 15.8, 17.6, 17.6, 17.6, 15.8, 17.6, 15.8,
+       17.6, 17.6, 17.6, 17.6, 17.6, 15.8, 15.8, 14. , 14. , 14. , 14. ,
+       14. , 14. , 14. , 15.8, 15.8, 15.8, 15.8, 17.6, 19.4, 21.2, 14. ,
+       17.6, 14. , 12.2,  8.6,  8.6,  5. ,  5. ,  3.2,  3.2,  1.4,  1.4,
+        1.4,  1.4,  1.4,  1.4,  3.2,  3.2,  3.2,  1.4,  1.4,  1.4,  1.4,
+        1.4,  3.2,  5. ,  5. ,  5. ,  5. ,  5. ,  3.2,  1.4,  3.2,  1.4,
+        3.2,  1.4,  1.4,  3.2,  3.2,  3.2,  3.2,  3.2,  1.4,  3.2,  3.2,
+        3.2,  3.2,  5. ,  5. ,  5. ,  6.8,  6.8,  6.8,  6.8,  6.8,  8.6,
+        8.6,  8.6,  8.6,  8.6,  8.6, 10.4,  8.6,  8.6, 10.4, 10.4,  8.6,
+        8.6,  8.6,  8.6, 10.4,  8.6,  8.6, 10.4, 10.4, 10.4, 10.4, 10.4,
+       10.4, 10.4, 10.4, 10.4, 10.4, 10.4, 10.4,  8.6,  8.6,  8.6,  6.8,
+       10.4,  8.6, 10.4, 12.2, 12.2, 10.4, 12.2, 14. , 14. , 12.2, 12.2,
+       10.4,  8.6,  3.2,  3.2,  3.2,  3.2,  3.2,  3.2,  1.4,  3.2,  3.2,
+        5. ,  8.6,  8.6,  5. ,  5. ,  5. ,  3.2,  3.2,  3.2,  3.2,  5. ,
+        5. ,  5. ,  6.8,  6.8,  6.8])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>relative_humidity</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>39.05 39.05 49.85 ... 29.44 29.44</div><input id='attrs-a4c77bc6-aa4f-4535-ad69-53541fa72f69' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-a4c77bc6-aa4f-4535-ad69-53541fa72f69' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-a0df6a5f-1ae7-445a-a39a-864cfdd8e7a5' class='xr-var-data-in' type='checkbox'><label for='data-a0df6a5f-1ae7-445a-a39a-864cfdd8e7a5' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Relative humidity in Percent</dd><dt><span>standard_name</span></dt><dd>Relative Humidity</dd><dt><span>units</span></dt><dd>percent</dd></dl></div><div class='xr-var-data'><pre>array([39.05, 39.05, 49.85, 45.98, 49.85, 58.19, 62.75, 49.85, 49.85,
+       58.19, 49.85, 49.85, 57.93, 67.71, 62.75, 63.  , 58.19, 58.19,
+       62.75, 62.75, 67.93, 73.49, 67.93, 67.93, 54.  , 63.  , 58.19,
+       50.43, 50.72, 50.72, 41.51, 38.72, 33.76, 33.76, 31.55, 27.3 ,
+       27.3 , 27.3 , 27.3 , 27.3 , 25.54, 23.91, 22.11, 22.11, 22.11,
+       20.71, 20.71, 22.11, 20.71, 22.39, 23.91, 23.91, 22.11, 25.54,
+       25.25, 31.25, 31.25, 31.25, 33.46, 33.46, 30.95, 33.15, 28.61,
+       28.61, 28.61, 30.65, 30.65, 30.65, 30.65, 33.15, 35.54, 43.92,
+       40.9 , 44.22, 47.77, 55.38, 37.81, 47.48, 43.61, 40.29, 31.93,
+       34.31, 29.13, 29.13, 26.82, 28.83, 26.52, 26.52, 26.52, 26.52,
+       26.52, 26.52, 28.83, 28.83, 28.83, 26.52, 26.52, 26.52, 26.52,
+       26.52, 31.01, 33.69, 31.32, 31.32, 29.13, 27.12, 23.25, 21.38,
+       23.25, 19.93, 20.2 , 18.58, 18.58, 20.2 , 20.2 , 20.2 , 18.84,
+       18.84, 18.58, 18.84, 18.84, 18.84, 18.84, 31.32, 31.32, 31.32,
+       34.  , 36.57, 42.39, 39.36, 39.36, 42.7 , 42.7 , 42.7 , 45.98,
+       45.98, 53.43, 57.93, 53.43, 53.43, 57.93, 57.93, 57.66, 53.43,
+       53.43, 49.55, 57.93, 49.55, 53.43, 57.93, 49.85, 53.72, 57.93,
+       57.93, 57.93, 62.5 , 57.93, 62.5 , 57.93, 62.5 , 62.5 , 53.43,
+       49.55, 53.43, 39.36, 46.29, 36.88, 34.62, 34.92, 32.54, 32.24,
+       32.54, 35.23, 32.85, 28.31, 28.31, 19.91, 18.36, 12.57, 12.57,
+       12.57, 12.57, 14.35, 17.59, 16.18, 17.59, 17.59, 20.47, 24.11,
+       25.84, 21.94, 21.94, 25.25, 23.25, 24.96, 24.96, 23.25, 27.12,
+       29.13, 27.12, 29.44, 29.44, 29.44])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_direction</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 350.0 ... 270.0 260.0 280.0</div><input id='attrs-25db5ed4-2b32-4dba-b8ad-485d8e48d9e7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-25db5ed4-2b32-4dba-b8ad-485d8e48d9e7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4af702ab-8938-4bef-b466-b310ab20bfcc' class='xr-var-data-in' type='checkbox'><label for='data-4af702ab-8938-4bef-b466-b310ab20bfcc' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Direction in Degrees</dd><dt><span>standard_name</span></dt><dd>Wind Direction</dd><dt><span>units</span></dt><dd>degrees</dd></dl></div><div class='xr-var-data'><pre>array([  0.,   0., 350.,   0.,   0.,   0., 230., 200., 220., 190.,   0.,
+         0.,   0.,   0.,   0.,   0.,   0., 210.,   0.,   0.,   0., 190.,
+         0., 200., 160.,   0., 190.,   0., 240., 210., 220., 210., 250.,
+       150., 240., 260., 230., 250., 250., 250., 230., 200., 290., 320.,
+         0., 180., 100.,  50., 130., 110.,  80., 120., 150., 250., 240.,
+       240., 230., 250., 320., 350., 330., 120., 270., 280., 290., 270.,
+       230., 220., 190., 240., 340.,   0.,   0., 210., 260., 260., 280.,
+       230., 280., 240., 210., 330., 280., 300., 290., 320., 290., 240.,
+       310., 340., 320., 290., 300., 310., 310., 310., 300., 260., 240.,
+         0.,  40., 100., 140., 160., 140., 160.,   0.,   0., 270., 330.,
+       300., 290., 280., 310., 310., 310., 290., 330.,   0., 360., 320.,
+         0.,  40.,   0.,   0.,   0., 250., 360., 330., 360.,   0., 290.,
+       250., 250.,   0.,   0.,   0., 310.,   0., 180., 170.,   0., 310.,
+       300.,   0.,   0., 220., 190., 220., 200., 230., 200., 220., 220.,
+         0.,   0.,   0., 210., 240.,   0., 230.,   0.,   0., 280.,   0.,
+       120.,   0.,   0.,  40.,  20.,  10., 350.,  70.,  80.,  70.,  90.,
+        60., 120., 230., 260., 240., 300., 300., 290., 300., 290., 280.,
+       260., 250., 270., 270., 280., 300., 330., 360., 320., 260., 270.,
+         0., 270., 270., 260., 280.])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_speed</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 3.0 0.0 ... 9.0 8.0 6.0</div><input id='attrs-740d22b9-92fd-4666-ad92-309d166a0539' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-740d22b9-92fd-4666-ad92-309d166a0539' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-44f6aaf5-ae9a-49d8-b9d6-d8a39730b0f4' class='xr-var-data-in' type='checkbox'><label for='data-44f6aaf5-ae9a-49d8-b9d6-d8a39730b0f4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Speed in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Speed</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>array([ 0.,  0.,  3.,  0.,  0.,  0.,  3.,  3.,  3.,  3.,  0.,  0.,  0.,
+        0.,  0.,  0.,  0.,  3.,  0.,  0.,  0.,  3.,  0.,  3.,  3.,  0.,
+        3.,  0.,  3.,  5., 11.,  7., 10.,  6.,  6.,  4.,  9., 15., 19.,
+       14.,  9.,  3.,  5.,  5.,  0.,  3.,  7.,  3.,  4.,  7.,  4.,  3.,
+        3.,  5., 15., 12., 13., 15.,  5.,  6.,  5.,  4., 18., 20., 19.,
+        6.,  5.,  7.,  4.,  6.,  3.,  0.,  0., 12., 16., 10., 14.,  6.,
+        4.,  4.,  3.,  3., 12.,  8., 12.,  5.,  7.,  8.,  8.,  5., 24.,
+       11., 17., 21., 14., 12., 10.,  4.,  3.,  0.,  3.,  3.,  3.,  4.,
+        4.,  5.,  0.,  0., 13.,  6.,  9., 12., 10., 10.,  7.,  6.,  6.,
+        7.,  0.,  3.,  4.,  0.,  5.,  0.,  0.,  0.,  3.,  5.,  3.,  3.,
+        0.,  4.,  3.,  3.,  0.,  0.,  0.,  4.,  0.,  3.,  4.,  0.,  3.,
+        3.,  0.,  0.,  3.,  3.,  3.,  4.,  4.,  3.,  3.,  3.,  0.,  0.,
+        0.,  4.,  3.,  0.,  5.,  0.,  0.,  4.,  0.,  3.,  0.,  0.,  7.,
+        7.,  6.,  4.,  8.,  8., 14.,  9., 10.,  5.,  6., 18., 15.,  8.,
+       17., 17., 16., 13., 11., 12., 11.,  7., 12., 19.,  3.,  5.,  6.,
+        7., 10.,  6.,  0., 11.,  9.,  8.,  6.])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_gust</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>nan nan nan nan ... 15.0 nan nan</div><input id='attrs-3b5de1ff-34fd-4078-8eeb-d71f921835a1' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-3b5de1ff-34fd-4078-8eeb-d71f921835a1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-78997b4f-d76f-4acd-88ed-529e94429098' class='xr-var-data-in' type='checkbox'><label for='data-78997b4f-d76f-4acd-88ed-529e94429098' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Gust in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Gust</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>array([nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, 14., nan, 17., nan, nan, nan, 17., 23., 23.,
+       21., 18., nan, nan,  8., nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, 16., 24., 23., 19., 20., nan, nan, nan, nan, 24., 25., 24.,
+       nan, nan, nan, nan, nan, nan, nan, nan, 17., 23., 15., 20., nan,
+       nan, nan, nan, nan, 17., 23., 23., nan, nan, nan, 14., 17., 33.,
+       21., 23., 28., 22., 16., nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, 14., 15., nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan,
+       nan,  9., nan, nan, nan, 22., 16., 15., nan, 16., 25., 22., 18.,
+       27., 22., 27., 24., 22., 21., 28., nan, 20., 25., nan, nan, nan,
+       nan, 18., nan, nan, nan, 15., nan, nan])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pressure</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>29.96 29.95 29.95 ... 30.17 30.17</div><input id='attrs-5c364dee-8c70-44ba-946a-454ff210af95' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5c364dee-8c70-44ba-946a-454ff210af95' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c130331e-aded-40d0-b1c4-1a85b8df1537' class='xr-var-data-in' type='checkbox'><label for='data-c130331e-aded-40d0-b1c4-1a85b8df1537' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Pressure in inHg</dd><dt><span>standard_name</span></dt><dd>Pressure</dd><dt><span>units</span></dt><dd>inHg</dd></dl></div><div class='xr-var-data'><pre>array([29.96, 29.95, 29.95, 29.95, 29.95, 29.94, 29.93, 29.93, 29.93,
+       29.93, 29.92, 29.91, 29.91, 29.9 , 29.9 , 29.9 , 29.89, 29.89,
+       29.88, 29.88, 29.88, 29.87, 29.86, 29.86, 29.85, 29.85, 29.85,
+       29.85, 29.84, 29.83, 29.82, 29.83, 29.82, 29.82, 29.82, 29.82,
+       29.82, 29.82, 29.8 , 29.78, 29.77, 29.75, 29.74, 29.74, 29.72,
+       29.72, 29.71, 29.7 , 29.7 , 29.7 , 29.7 , 29.7 , 29.7 , 29.7 ,
+       29.7 , 29.71, 29.72, 29.72, 29.72, 29.71, 29.7 , 29.7 , 29.7 ,
+       29.71, 29.74, 29.74, 29.74, 29.73, 29.72, 29.7 , 29.7 , 29.69,
+       29.68, 29.7 , 29.72, 29.75, 29.76, 29.78, 29.78, 29.78, 29.79,
+       29.79, 29.8 , 29.82, 29.83, 29.85, 29.86, 29.89, 29.91, 29.91,
+       29.93, 29.94, 29.95, 29.95, 29.96, 29.97, 29.97, 29.98, 29.99,
+       30.01, 30.03, 30.04, 30.05, 30.06, 30.07, 30.07, 30.08, 30.09,
+       30.1 , 30.1 , 30.1 , 30.1 , 30.1 , 30.1 , 30.1 , 30.1 , 30.1 ,
+       30.1 , 30.09, 30.09, 30.09, 30.09, 30.09, 30.14, 30.15, 30.15,
+       30.15, 30.14, 30.14, 30.15, 30.15, 30.16, 30.16, 30.16, 30.16,
+       30.15, 30.15, 30.14, 30.14, 30.12, 30.11, 30.12, 30.12, 30.12,
+       30.13, 30.12, 30.11, 30.11, 30.1 , 30.1 , 30.1 , 30.09, 30.09,
+       30.08, 30.08, 30.09, 30.08, 30.08, 30.08, 30.08, 30.07, 30.05,
+       30.04, 30.02, 30.02, 30.  , 29.99, 29.99, 29.98, 29.99, 30.01,
+       30.01, 29.99, 29.97, 29.95, 29.96, 29.97, 29.97, 29.96, 29.96,
+       29.97, 29.99, 30.  , 30.03, 30.05, 30.07, 30.09, 30.1 , 30.1 ,
+       30.11, 30.11, 30.12, 30.14, 30.13, 30.14, 30.15, 30.15, 30.16,
+       30.17, 30.17, 30.17, 30.17, 30.17])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>visibility</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>10.0 10.0 10.0 ... 10.0 10.0 10.0</div><input id='attrs-e0115990-a9fa-4563-b4bd-53c26d701401' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e0115990-a9fa-4563-b4bd-53c26d701401' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-ad0a45d9-473a-4e10-b65d-c8c5a2d115ec' class='xr-var-data-in' type='checkbox'><label for='data-ad0a45d9-473a-4e10-b65d-c8c5a2d115ec' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Visibility in Miles</dd><dt><span>standard_name</span></dt><dd>Visibility</dd><dt><span>units</span></dt><dd>miles</dd></dl></div><div class='xr-var-data'><pre>array([10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10., 10.,
+       10., 10., 10., 10., 10., 10., 10., 10.])</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>precipitation</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>0.0 0.0 0.0 0.0 ... 0.0 0.0 0.0 0.0</div><input id='attrs-e638552f-e033-4494-8161-450ad6f9659e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e638552f-e033-4494-8161-450ad6f9659e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f2d90aea-e3f5-4ca9-8f83-37828b1e48da' class='xr-var-data-in' type='checkbox'><label for='data-f2d90aea-e3f5-4ca9-8f83-37828b1e48da' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>One Hour Precipitation in Inches</dd><dt><span>standard_name</span></dt><dd>Precipitation</dd><dt><span>units</span></dt><dd>inches</dd></dl></div><div class='xr-var-data'><pre>array([0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.06,
+       0.06, 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  , 0.  ,
+       0.  , 0.  , 0.  , 0.  , 0.  ])</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-1b2d1e1e-5bb5-4a3e-aa6f-c108fa36b79c' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1b2d1e1e-5bb5-4a3e-aa6f-c108fa36b79c' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>station</span></dt><dd>BDU</dd><dt><span>country</span></dt><dd>US</dd><dt><span>timezone</span></dt><dd>America/Denver</dd><dt><span>latitude</span></dt><dd>40.0394</dd><dt><span>longitude</span></dt><dd>-105.2258</dd><dt><span>elevation</span></dt><dd>1612.0</dd></dl></div></li></ul></div></div>
