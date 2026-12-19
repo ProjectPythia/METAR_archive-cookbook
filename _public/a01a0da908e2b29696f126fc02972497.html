@@ -1,0 +1,784 @@
+<div><svg style="position: absolute; width: 0; height: 0; overflow: hidden">
+<defs>
+<symbol id="icon-database" viewBox="0 0 32 32">
+<path d="M16 0c-8.837 0-16 2.239-16 5v4c0 2.761 7.163 5 16 5s16-2.239 16-5v-4c0-2.761-7.163-5-16-5z"></path>
+<path d="M16 17c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+<path d="M16 26c-8.837 0-16-2.239-16-5v6c0 2.761 7.163 5 16 5s16-2.239 16-5v-6c0 2.761-7.163 5-16 5z"></path>
+</symbol>
+<symbol id="icon-file-text2" viewBox="0 0 32 32">
+<path d="M28.681 7.159c-0.694-0.947-1.662-2.053-2.724-3.116s-2.169-2.030-3.116-2.724c-1.612-1.182-2.393-1.319-2.841-1.319h-15.5c-1.378 0-2.5 1.121-2.5 2.5v27c0 1.378 1.122 2.5 2.5 2.5h23c1.378 0 2.5-1.122 2.5-2.5v-19.5c0-0.448-0.137-1.23-1.319-2.841zM24.543 5.457c0.959 0.959 1.712 1.825 2.268 2.543h-4.811v-4.811c0.718 0.556 1.584 1.309 2.543 2.268zM28 29.5c0 0.271-0.229 0.5-0.5 0.5h-23c-0.271 0-0.5-0.229-0.5-0.5v-27c0-0.271 0.229-0.5 0.5-0.5 0 0 15.499-0 15.5 0v7c0 0.552 0.448 1 1 1h7v19.5z"></path>
+<path d="M23 26h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 22h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+<path d="M23 18h-14c-0.552 0-1-0.448-1-1s0.448-1 1-1h14c0.552 0 1 0.448 1 1s-0.448 1-1 1z"></path>
+</symbol>
+</defs>
+</svg>
+<style>/* CSS stylesheet for displaying xarray objects in notebooks */
+
+:root {
+  /* VS Code: tint the rows with a bit of the text color, which works for light
+     and dark themes. Invalid, and so ignored below, outside of VS Code. */
+  --xr-vscode-row-even: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 3%,
+    var(--vscode-editor-background)
+  );
+  --xr-vscode-row-odd: color-mix(
+    in srgb,
+    var(--vscode-editor-foreground) 7%,
+    var(--vscode-editor-background)
+  );
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(--jp-content-font-color0, var(--pst-color-text-base, rgba(0, 0, 0, 1)))
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(0, 0, 0, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, white))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, white) h s calc(l - 15))
+    )
+  );
+}
+
+html[theme="dark"],
+html[data-theme="dark"],
+body[data-theme="dark"],
+body.vscode-dark {
+  --xr-font-color0: var(
+    --vscode-editor-foreground,
+    var(
+      --jp-content-font-color0,
+      var(--pst-color-text-base, rgba(255, 255, 255, 1))
+    )
+  );
+  --xr-font-color2: var(
+    --vscode-descriptionForeground,
+    var(
+      --jp-content-font-color2,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.54))
+    )
+  );
+  --xr-font-color3: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-content-font-color3,
+      var(--pst-color-text-base, rgba(255, 255, 255, 0.38))
+    )
+  );
+  --xr-border-color: var(
+    --vscode-panel-border,
+    var(
+      --jp-border-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 10))
+    )
+  );
+  --xr-disabled-color: var(
+    --vscode-disabledForeground,
+    var(
+      --jp-layout-color3,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 40))
+    )
+  );
+  --xr-background-color: var(
+    --vscode-editor-background,
+    var(--jp-layout-color0, var(--pst-color-on-background, #111111))
+  );
+  --xr-background-color-row-even: var(
+    --xr-vscode-row-even,
+    var(
+      --jp-layout-color1,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 5))
+    )
+  );
+  --xr-background-color-row-odd: var(
+    --xr-vscode-row-odd,
+    var(
+      --jp-layout-color2,
+      hsl(from var(--pst-color-on-background, #111111) h s calc(l + 15))
+    )
+  );
+}
+
+.xr-wrap {
+  display: block !important;
+  min-width: 300px;
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 4px;
+}
+
+.xr-text-repr-fallback {
+  /* fallback to plain text repr when CSS is not injected (untrusted notebook) */
+  display: none;
+}
+
+.xr-header {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.xr-header {
+  border-bottom: solid 1px var(--xr-border-color);
+  margin-bottom: 4px;
+}
+
+.xr-header > div,
+.xr-header > ul {
+  display: inline;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.xr-obj-type,
+.xr-obj-name {
+  margin-left: 2px;
+  margin-right: 10px;
+}
+
+.xr-obj-type,
+.xr-group-box-contents > label {
+  color: var(--xr-font-color2);
+  display: block;
+}
+
+.xr-sections {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-columns: 150px auto auto 1fr 0 20px 0 20px;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.xr-section-item {
+  display: contents;
+}
+
+.xr-section-item > input,
+.xr-group-box-contents > input,
+.xr-array-wrap > input {
+  display: block;
+  opacity: 0;
+  height: 0;
+  margin: 0;
+}
+
+.xr-section-item > input + label,
+.xr-var-item > input + label {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-item > input:enabled + label,
+.xr-var-item > input:enabled + label,
+.xr-array-wrap > input:enabled + label,
+.xr-group-box-contents > input:enabled + label {
+  cursor: pointer;
+  color: var(--xr-font-color2);
+}
+
+.xr-section-item > input:focus-visible + label,
+.xr-var-item > input:focus-visible + label,
+.xr-array-wrap > input:focus-visible + label,
+.xr-group-box-contents > input:focus-visible + label {
+  outline: auto;
+}
+
+.xr-section-item > input:enabled + label:hover,
+.xr-var-item > input:enabled + label:hover,
+.xr-array-wrap > input:enabled + label:hover,
+.xr-group-box-contents > input:enabled + label:hover {
+  color: var(--xr-font-color0);
+}
+
+.xr-section-summary {
+  grid-column: 1;
+  color: var(--xr-font-color2);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.xr-section-summary > em {
+  font-weight: normal;
+}
+
+.xr-span-grid {
+  grid-column-end: -1;
+}
+
+.xr-section-summary > span {
+  display: inline-block;
+  padding-left: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label > span {
+  display: inline-block;
+  padding-left: 0.6em;
+}
+
+.xr-section-summary-in:disabled + label {
+  color: var(--xr-font-color2);
+}
+
+.xr-section-summary-in + label:before {
+  display: inline-block;
+  content: "►";
+  font-size: 11px;
+  width: 15px;
+  text-align: center;
+}
+
+.xr-section-summary-in:disabled + label:before {
+  color: var(--xr-disabled-color);
+}
+
+.xr-section-summary-in:checked + label:before {
+  content: "▼";
+}
+
+.xr-section-summary-in:checked + label > span {
+  display: none;
+}
+
+.xr-section-summary,
+.xr-section-inline-details,
+.xr-group-box-contents > label {
+  padding-top: 4px;
+}
+
+.xr-section-inline-details {
+  grid-column: 2 / -1;
+}
+
+/* leave the icon columns for the toggles of all attributes and data */
+.xr-section-inline-details.xr-has-toggle-all {
+  grid-column: 2 / 5;
+}
+
+.xr-all-attrs-in + label,
+.xr-all-data-in + label {
+  padding: 4px 1px 0;
+}
+
+.xr-section-summary-in:not(:checked) ~ input + label {
+  visibility: hidden;
+}
+
+.xr-section-details {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  margin-bottom: 5px;
+}
+
+.xr-section-summary-in ~ .xr-section-details {
+  display: none;
+}
+
+.xr-section-summary-in:checked ~ .xr-section-details {
+  display: contents;
+}
+
+.xr-children {
+  display: inline-grid;
+  grid-template-columns: 100%;
+  grid-column: 1 / -1;
+  padding-top: 4px;
+}
+
+.xr-group-box {
+  display: inline-grid;
+  grid-template-columns: 0px 30px auto;
+}
+
+.xr-group-box-vline {
+  grid-column-start: 1;
+  border-right: 0.2em solid;
+  border-color: var(--xr-border-color);
+  width: 0px;
+}
+
+.xr-group-box-hline {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  height: 1em;
+  width: 26px;
+  border-bottom: 0.2em solid;
+  border-color: var(--xr-border-color);
+}
+
+.xr-group-box-contents {
+  grid-column-start: 3;
+  padding-bottom: 4px;
+}
+
+.xr-group-box-contents > label::before {
+  content: "📂";
+  padding-right: 0.3em;
+}
+
+.xr-group-box-contents > input:checked + label::before {
+  content: "📁";
+}
+
+.xr-group-box-contents > input:checked + label {
+  padding-bottom: 0px;
+}
+
+.xr-group-box-contents > input:checked ~ .xr-sections {
+  display: none;
+}
+
+.xr-group-box-contents > input + label > span {
+  display: none;
+}
+
+.xr-group-box-ellipsis {
+  font-size: 1.4em;
+  font-weight: 900;
+  color: var(--xr-font-color2);
+  letter-spacing: 0.15em;
+  cursor: default;
+}
+
+.xr-array-wrap {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 20px auto;
+}
+
+.xr-array-wrap > label {
+  grid-column: 1;
+  vertical-align: top;
+}
+
+.xr-preview {
+  color: var(--xr-font-color3);
+}
+
+.xr-array-preview,
+.xr-array-data {
+  padding: 0 5px !important;
+  grid-column: 2;
+}
+
+.xr-array-data,
+.xr-array-in:checked ~ .xr-array-preview {
+  display: none;
+}
+
+.xr-array-in:checked ~ .xr-array-data,
+.xr-array-preview {
+  display: inline-block;
+}
+
+.xr-dim-list {
+  display: inline-block !important;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.xr-dim-list li {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+}
+
+.xr-dim-list:before {
+  content: "(";
+}
+
+.xr-dim-list:after {
+  content: ")";
+}
+
+.xr-dim-list li:not(:last-child):after {
+  content: ",";
+  padding-right: 5px;
+}
+
+.xr-has-index {
+  font-weight: bold;
+}
+
+.xr-var-list,
+.xr-var-item {
+  display: contents;
+}
+
+/* row color, also used by hovered attribute names in the expanded attributes */
+.xr-var-item {
+  --xr-row-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-list > li:nth-child(odd) {
+  --xr-row-color: var(--xr-background-color-row-odd);
+}
+
+.xr-var-item > div,
+.xr-var-item label,
+.xr-var-item > .xr-var-name span {
+  background-color: var(--xr-background-color-row-even);
+  border-color: var(--xr-background-color-row-odd);
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.xr-var-item > .xr-var-name:hover span {
+  padding-right: 5px;
+}
+
+.xr-var-list > li:nth-child(odd) > div,
+.xr-var-list > li:nth-child(odd) > label,
+.xr-var-list > li:nth-child(odd) > .xr-var-name span {
+  background-color: var(--xr-background-color-row-odd);
+  border-color: var(--xr-background-color-row-even);
+}
+
+.xr-var-name {
+  grid-column: 1;
+}
+
+.xr-var-dims {
+  grid-column: 2;
+}
+
+.xr-var-dtype {
+  grid-column: 3;
+  text-align: right;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-preview {
+  grid-column: 4;
+}
+
+.xr-index-preview {
+  grid-column: 2 / 5;
+  color: var(--xr-font-color2);
+}
+
+.xr-var-name,
+.xr-var-dims,
+.xr-var-dtype,
+.xr-preview,
+.xr-attrs dt {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.xr-var-name:hover,
+.xr-var-dims:hover,
+.xr-var-dtype:hover,
+.xr-attrs dt:hover {
+  overflow: visible;
+  width: auto;
+  z-index: 1;
+}
+
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  display: none;
+  border-top: 2px dotted var(--xr-background-color);
+  padding-bottom: 6px !important;
+  padding-top: 4px !important;
+}
+
+.xr-var-attrs-in + label,
+.xr-var-data-in + label,
+.xr-index-data-in + label {
+  padding: 0 1px;
+}
+
+.xr-var-attrs-in:checked ~ .xr-var-attrs,
+.xr-var-data-in:checked ~ .xr-var-data,
+.xr-index-data-in:checked ~ .xr-index-data {
+  display: block;
+}
+
+/* the toggles of a section invert the shown attributes and data of all items */
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  ~ .xr-index-data {
+  display: block;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  ~ .xr-var-attrs,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  ~ .xr-var-data,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  ~ .xr-index-data {
+  display: none;
+}
+
+.xr-var-data > table {
+  float: right;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre,
+.xr-var-data > table > tbody > tr {
+  background-color: transparent !important;
+}
+
+.xr-var-data > pre,
+.xr-index-data > pre {
+  margin: 0 !important;
+}
+
+.xr-var-name span,
+.xr-var-data,
+.xr-index-name div,
+.xr-index-data,
+.xr-attrs {
+  padding-left: 25px !important;
+}
+
+.xr-attrs,
+.xr-var-attrs,
+.xr-var-data,
+.xr-index-data {
+  grid-column: 1 / -1;
+}
+
+dl.xr-attrs {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 125px auto;
+}
+
+/* indent the attributes and data of a variable below its name, keeping the
+   attribute values aligned with the dimensions */
+.xr-var-attrs > dl.xr-attrs {
+  padding-left: 40px !important;
+  grid-template-columns: 110px auto;
+}
+
+.xr-var-data,
+.xr-index-data {
+  padding-left: 40px !important;
+}
+
+.xr-attrs dt,
+.xr-attrs dd {
+  padding: 0;
+  margin: 0;
+  float: left;
+  padding-right: 10px;
+  width: auto;
+}
+
+.xr-attrs dt {
+  font-weight: normal;
+  grid-column: 1;
+  color: var(--xr-font-color2);
+}
+
+.xr-attrs dt:hover span {
+  display: inline-block;
+  background: var(--xr-row-color, var(--xr-background-color));
+  padding-right: 10px;
+}
+
+.xr-attrs dd {
+  grid-column: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.xr-icon-database,
+.xr-icon-file-text2,
+.xr-no-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1em;
+  height: 1.5em !important;
+  stroke-width: 0;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+.xr-var-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-var-data-in:checked + label > .xr-icon-database,
+.xr-index-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked + label > .xr-icon-file-text2,
+.xr-all-data-in:checked + label > .xr-icon-database,
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:enabled:not(:checked)
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:not(:checked)
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:not(:checked)
+  + label
+  > .xr-icon-database {
+  color: var(--xr-font-color0);
+  filter: drop-shadow(1px 1px 5px var(--xr-font-color2));
+  stroke-width: 0.8px;
+}
+
+/* partial state of the toggles of a section, if single items are inverted */
+.xr-section-item:has(.xr-var-attrs-in:enabled:checked)
+  > .xr-all-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-section-item:has(.xr-var-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-section-item:has(.xr-index-data-in:checked)
+  > .xr-all-data-in:checked
+  + label
+  > .xr-icon-database {
+  filter: none;
+  stroke-width: 0;
+}
+
+.xr-all-attrs-in:checked
+  ~ .xr-section-details
+  .xr-var-attrs-in:checked
+  + label
+  > .xr-icon-file-text2,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-var-data-in:checked
+  + label
+  > .xr-icon-database,
+.xr-all-data-in:checked
+  ~ .xr-section-details
+  .xr-index-data-in:checked
+  + label
+  > .xr-icon-database {
+  color: inherit;
+  filter: none;
+  stroke-width: 0;
+}
+</style><pre class='xr-text-repr-fallback'>&lt;xarray.DataTree&gt;
+Group: /
+├── Group: /BDU
+│       Dimensions:            (time: 200)
+│       Coordinates:
+│         * time               (time) datetime64[ns] 2kB 2026-12-16T04:55:00 ... 2026...
+│       Data variables:
+│           dew_point          (time) float64 2kB ...
+│           precipitation      (time) float64 2kB ...
+│           pressure           (time) float64 2kB ...
+│           relative_humidity  (time) float64 2kB ...
+│           temperature        (time) float64 2kB ...
+│           visibility         (time) float64 2kB ...
+│           wind_direction     (time) float64 2kB ...
+│           wind_gust          (time) float64 2kB ...
+│           wind_speed         (time) float64 2kB ...
+│       Attributes:
+│           station:    BDU
+│           country:    US
+│           timezone:   America/Denver
+│           latitude:   40.0394
+│           longitude:  -105.2258
+│           elevation:  1612.0
+├── Group: /DEN
+│       Dimensions:            (time: 70)
+│       Coordinates:
+│         * time               (time) datetime64[ns] 560B 2026-12-16T04:53:00 ... 202...
+│       Data variables:
+│           dew_point          (time) float64 560B ...
+│           precipitation      (time) float64 560B ...
+│           pressure           (time) float64 560B ...
+│           relative_humidity  (time) float64 560B ...
+│           temperature        (time) float64 560B ...
+│           visibility         (time) float64 560B ...
+│           wind_direction     (time) float64 560B ...
+│           wind_gust          (time) float64 560B ...
+│           wind_speed         (time) float64 560B ...
+│       Attributes:
+│           station:    DEN
+│           country:    US
+│           timezone:   America/Denver
+│           latitude:   39.8328
+│           longitude:  -104.6575
+│           elevation:  1656.0
+└── Group: /DRO
+        Dimensions:            (time: 70)
+        Coordinates:
+          * time               (time) datetime64[ns] 560B 2026-12-16T04:53:00 ... 202...
+        Data variables:
+            dew_point          (time) float64 560B ...
+            precipitation      (time) float64 560B ...
+            pressure           (time) float64 560B ...
+            relative_humidity  (time) float64 560B ...
+            temperature        (time) float64 560B ...
+            visibility         (time) float64 560B ...
+            wind_direction     (time) float64 560B ...
+            wind_gust          (time) float64 560B ...
+            wind_speed         (time) float64 560B ...
+        Attributes:
+            station:    DRO
+            country:    US
+            timezone:   America/Denver
+            latitude:   37.1515
+            longitude:  -107.7538
+            elevation:  2038.0</pre><div class='xr-wrap' style='display:none'><div class='xr-header'><div class='xr-obj-type'>xarray.DataTree</div></div><ul class='xr-sections'><li class='xr-section-item'><div class='xr-children'><div class='xr-group-box'><div class='xr-group-box-vline' style='height: 100%'></div><div class='xr-group-box-hline'></div><div class='xr-group-box-contents'><input id='group-3b24490b-8618-4d2d-9db1-3c8b0c8b629a' type='checkbox' checked /><label for='group-3b24490b-8618-4d2d-9db1-3c8b0c8b629a' title='Expand/collapse group'>/BDU<span>(16)</span></label><ul class='xr-sections'><li class='xr-section-item'><input id='section-01232abe-2b0c-4493-8ad3-b632ab8a9b4d' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-01232abe-2b0c-4493-8ad3-b632ab8a9b4d' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 200</li></ul></div></li><li class='xr-section-item'><input id='section-5768d42e-54fe-4bd6-8054-edf88c5fba77' class='xr-section-summary-in' type='checkbox' checked /><label for='section-5768d42e-54fe-4bd6-8054-edf88c5fba77' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-61c7774d-a2f1-4886-8420-289c801e65c2' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-61c7774d-a2f1-4886-8420-289c801e65c2' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-30e8168a-97e8-403d-87e0-af7428aaa5af' class='xr-all-data-in' type='checkbox'><label for='data-all-30e8168a-97e8-403d-87e0-af7428aaa5af' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2026-12-16T04:55:00 ... 2026-12-...</div><input id='attrs-8501bf8c-cb78-451f-903c-893a6ed539f5' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-8501bf8c-cb78-451f-903c-893a6ed539f5' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-869dfb6f-ebaf-4454-b5fd-7e8a5a78d5be' class='xr-var-data-in' type='checkbox'><label for='data-869dfb6f-ebaf-4454-b5fd-7e8a5a78d5be' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Timestamp of each ping</dd><dt><span>standard_name</span></dt><dd>time</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2026-12-16T04:55:00.000000000&#x27;, &#x27;2026-12-16T05:15:00.000000000&#x27;,&#x27;2026-12-16T05:35:00.000000000&#x27;, &#x27;2026-12-16T05:55:00.000000000&#x27;,&#x27;2026-12-16T06:15:00.000000000&#x27;, &#x27;2026-12-16T06:35:00.000000000&#x27;,&#x27;2026-12-16T06:55:00.000000000&#x27;, &#x27;2026-12-16T07:15:00.000000000&#x27;,&#x27;2026-12-16T07:35:00.000000000&#x27;, &#x27;2026-12-16T07:55:00.000000000&#x27;,&#x27;2026-12-16T08:15:00.000000000&#x27;, &#x27;2026-12-16T08:35:00.000000000&#x27;,&#x27;2026-12-16T08:55:00.000000000&#x27;, &#x27;2026-12-16T09:15:00.000000000&#x27;,&#x27;2026-12-16T09:35:00.000000000&#x27;, &#x27;2026-12-16T09:55:00.000000000&#x27;,&#x27;2026-12-16T10:15:00.000000000&#x27;, &#x27;2026-12-16T10:35:00.000000000&#x27;,&#x27;2026-12-16T10:55:00.000000000&#x27;, &#x27;2026-12-16T11:15:00.000000000&#x27;,&#x27;2026-12-16T11:35:00.000000000&#x27;, &#x27;2026-12-16T11:55:00.000000000&#x27;,&#x27;2026-12-16T12:15:00.000000000&#x27;, &#x27;2026-12-16T12:35:00.000000000&#x27;,&#x27;2026-12-16T12:55:00.000000000&#x27;, &#x27;2026-12-16T13:15:00.000000000&#x27;,&#x27;2026-12-16T13:35:00.000000000&#x27;, &#x27;2026-12-16T13:55:00.000000000&#x27;,&#x27;2026-12-16T14:15:00.000000000&#x27;, &#x27;2026-12-16T14:35:00.000000000&#x27;,&#x27;2026-12-16T14:55:00.000000000&#x27;, &#x27;2026-12-16T15:15:00.000000000&#x27;,&#x27;2026-12-16T15:35:00.000000000&#x27;, &#x27;2026-12-16T15:55:00.000000000&#x27;,&#x27;2026-12-16T16:15:00.000000000&#x27;, &#x27;2026-12-16T16:35:00.000000000&#x27;,&#x27;2026-12-16T16:55:00.000000000&#x27;, &#x27;2026-12-16T17:15:00.000000000&#x27;,&#x27;2026-12-16T17:35:00.000000000&#x27;, &#x27;2026-12-16T17:55:00.000000000&#x27;,&#x27;2026-12-16T18:15:00.000000000&#x27;, &#x27;2026-12-16T18:35:00.000000000&#x27;,&#x27;2026-12-16T18:55:00.000000000&#x27;, &#x27;2026-12-16T19:15:00.000000000&#x27;,&#x27;2026-12-16T19:35:00.000000000&#x27;, &#x27;2026-12-16T19:55:00.000000000&#x27;,&#x27;2026-12-16T20:15:00.000000000&#x27;, &#x27;2026-12-16T20:35:00.000000000&#x27;,&#x27;2026-12-16T20:55:00.000000000&#x27;, &#x27;2026-12-16T21:15:00.000000000&#x27;,&#x27;2026-12-16T21:35:00.000000000&#x27;, &#x27;2026-12-16T21:55:00.000000000&#x27;,&#x27;2026-12-17T01:55:00.000000000&#x27;, &#x27;2026-12-17T02:15:00.000000000&#x27;,&#x27;2026-12-17T02:35:00.000000000&#x27;, &#x27;2026-12-17T02:55:00.000000000&#x27;,&#x27;2026-12-17T03:15:00.000000000&#x27;, &#x27;2026-12-17T03:35:00.000000000&#x27;,&#x27;2026-12-17T03:55:00.000000000&#x27;, &#x27;2026-12-17T04:15:00.000000000&#x27;,&#x27;2026-12-17T04:35:00.000000000&#x27;, &#x27;2026-12-17T04:55:00.000000000&#x27;,&#x27;2026-12-17T05:15:00.000000000&#x27;, &#x27;2026-12-17T05:35:00.000000000&#x27;,&#x27;2026-12-17T05:55:00.000000000&#x27;, &#x27;2026-12-17T06:15:00.000000000&#x27;,&#x27;2026-12-17T06:35:00.000000000&#x27;, &#x27;2026-12-17T06:55:00.000000000&#x27;,&#x27;2026-12-17T07:15:00.000000000&#x27;, &#x27;2026-12-17T07:35:00.000000000&#x27;,&#x27;2026-12-17T07:55:00.000000000&#x27;, &#x27;2026-12-17T08:15:00.000000000&#x27;,&#x27;2026-12-17T08:35:00.000000000&#x27;, &#x27;2026-12-17T08:55:00.000000000&#x27;,&#x27;2026-12-17T09:15:00.000000000&#x27;, &#x27;2026-12-17T09:35:00.000000000&#x27;,&#x27;2026-12-17T09:55:00.000000000&#x27;, &#x27;2026-12-17T10:15:00.000000000&#x27;,&#x27;2026-12-17T10:35:00.000000000&#x27;, &#x27;2026-12-17T10:55:00.000000000&#x27;,&#x27;2026-12-17T11:15:00.000000000&#x27;, &#x27;2026-12-17T11:35:00.000000000&#x27;,&#x27;2026-12-17T11:55:00.000000000&#x27;, &#x27;2026-12-17T12:15:00.000000000&#x27;,&#x27;2026-12-17T12:35:00.000000000&#x27;, &#x27;2026-12-17T12:55:00.000000000&#x27;,&#x27;2026-12-17T13:15:00.000000000&#x27;, &#x27;2026-12-17T13:35:00.000000000&#x27;,&#x27;2026-12-17T13:55:00.000000000&#x27;, &#x27;2026-12-17T14:15:00.000000000&#x27;,&#x27;2026-12-17T14:35:00.000000000&#x27;, &#x27;2026-12-17T14:55:00.000000000&#x27;,&#x27;2026-12-17T15:15:00.000000000&#x27;, &#x27;2026-12-17T15:35:00.000000000&#x27;,&#x27;2026-12-17T15:55:00.000000000&#x27;, &#x27;2026-12-17T16:15:00.000000000&#x27;,&#x27;2026-12-17T16:35:00.000000000&#x27;, &#x27;2026-12-17T16:55:00.000000000&#x27;,&#x27;2026-12-17T17:15:00.000000000&#x27;, &#x27;2026-12-17T17:55:00.000000000&#x27;,&#x27;2026-12-17T18:15:00.000000000&#x27;, &#x27;2026-12-17T18:35:00.000000000&#x27;,&#x27;2026-12-17T18:55:00.000000000&#x27;, &#x27;2026-12-17T19:15:00.000000000&#x27;,&#x27;2026-12-17T19:35:00.000000000&#x27;, &#x27;2026-12-17T19:55:00.000000000&#x27;,&#x27;2026-12-17T20:15:00.000000000&#x27;, &#x27;2026-12-17T20:35:00.000000000&#x27;,&#x27;2026-12-17T20:55:00.000000000&#x27;, &#x27;2026-12-17T21:15:00.000000000&#x27;,&#x27;2026-12-17T21:35:00.000000000&#x27;, &#x27;2026-12-17T21:55:00.000000000&#x27;,&#x27;2026-12-17T22:15:00.000000000&#x27;, &#x27;2026-12-17T22:35:00.000000000&#x27;,&#x27;2026-12-17T22:55:00.000000000&#x27;, &#x27;2026-12-17T23:15:00.000000000&#x27;,&#x27;2026-12-17T23:35:00.000000000&#x27;, &#x27;2026-12-17T23:55:00.000000000&#x27;,&#x27;2026-12-18T00:15:00.000000000&#x27;, &#x27;2026-12-18T00:35:00.000000000&#x27;,&#x27;2026-12-18T00:55:00.000000000&#x27;, &#x27;2026-12-18T01:15:00.000000000&#x27;,&#x27;2026-12-18T01:35:00.000000000&#x27;, &#x27;2026-12-18T01:55:00.000000000&#x27;,&#x27;2026-12-18T02:15:00.000000000&#x27;, &#x27;2026-12-18T02:35:00.000000000&#x27;,&#x27;2026-12-18T02:55:00.000000000&#x27;, &#x27;2026-12-18T03:15:00.000000000&#x27;,&#x27;2026-12-18T03:35:00.000000000&#x27;, &#x27;2026-12-18T03:55:00.000000000&#x27;,&#x27;2026-12-18T04:15:00.000000000&#x27;, &#x27;2026-12-18T04:35:00.000000000&#x27;,&#x27;2026-12-18T04:55:00.000000000&#x27;, &#x27;2026-12-18T05:15:00.000000000&#x27;,&#x27;2026-12-18T05:35:00.000000000&#x27;, &#x27;2026-12-18T05:55:00.000000000&#x27;,&#x27;2026-12-18T06:15:00.000000000&#x27;, &#x27;2026-12-18T06:35:00.000000000&#x27;,&#x27;2026-12-18T06:55:00.000000000&#x27;, &#x27;2026-12-18T07:15:00.000000000&#x27;,&#x27;2026-12-18T07:35:00.000000000&#x27;, &#x27;2026-12-18T07:55:00.000000000&#x27;,&#x27;2026-12-18T08:15:00.000000000&#x27;, &#x27;2026-12-18T08:35:00.000000000&#x27;,&#x27;2026-12-18T08:55:00.000000000&#x27;, &#x27;2026-12-18T09:15:00.000000000&#x27;,&#x27;2026-12-18T09:35:00.000000000&#x27;, &#x27;2026-12-18T09:55:00.000000000&#x27;,&#x27;2026-12-18T10:15:00.000000000&#x27;, &#x27;2026-12-18T10:35:00.000000000&#x27;,&#x27;2026-12-18T10:55:00.000000000&#x27;, &#x27;2026-12-18T11:15:00.000000000&#x27;,&#x27;2026-12-18T11:35:00.000000000&#x27;, &#x27;2026-12-18T11:55:00.000000000&#x27;,&#x27;2026-12-18T12:15:00.000000000&#x27;, &#x27;2026-12-18T12:35:00.000000000&#x27;,&#x27;2026-12-18T12:55:00.000000000&#x27;, &#x27;2026-12-18T13:15:00.000000000&#x27;,&#x27;2026-12-18T13:35:00.000000000&#x27;, &#x27;2026-12-18T13:55:00.000000000&#x27;,&#x27;2026-12-18T14:15:00.000000000&#x27;, &#x27;2026-12-18T14:35:00.000000000&#x27;,&#x27;2026-12-18T14:55:00.000000000&#x27;, &#x27;2026-12-18T15:15:00.000000000&#x27;,&#x27;2026-12-18T15:35:00.000000000&#x27;, &#x27;2026-12-18T15:55:00.000000000&#x27;,&#x27;2026-12-18T16:15:00.000000000&#x27;, &#x27;2026-12-18T16:35:00.000000000&#x27;,&#x27;2026-12-18T16:55:00.000000000&#x27;, &#x27;2026-12-18T17:15:00.000000000&#x27;,&#x27;2026-12-18T17:55:00.000000000&#x27;, &#x27;2026-12-18T18:15:00.000000000&#x27;,&#x27;2026-12-18T18:35:00.000000000&#x27;, &#x27;2026-12-18T18:55:00.000000000&#x27;,&#x27;2026-12-18T19:15:00.000000000&#x27;, &#x27;2026-12-18T19:35:00.000000000&#x27;,&#x27;2026-12-18T20:15:00.000000000&#x27;, &#x27;2026-12-18T20:35:00.000000000&#x27;,&#x27;2026-12-18T20:55:00.000000000&#x27;, &#x27;2026-12-18T21:15:00.000000000&#x27;,&#x27;2026-12-18T21:35:00.000000000&#x27;, &#x27;2026-12-18T21:55:00.000000000&#x27;,&#x27;2026-12-18T22:15:00.000000000&#x27;, &#x27;2026-12-18T22:35:00.000000000&#x27;,&#x27;2026-12-18T22:55:00.000000000&#x27;, &#x27;2026-12-18T23:15:00.000000000&#x27;,&#x27;2026-12-18T23:35:00.000000000&#x27;, &#x27;2026-12-18T23:55:00.000000000&#x27;,&#x27;2026-12-19T00:15:00.000000000&#x27;, &#x27;2026-12-19T00:35:00.000000000&#x27;,&#x27;2026-12-19T00:55:00.000000000&#x27;, &#x27;2026-12-19T01:15:00.000000000&#x27;,&#x27;2026-12-19T01:35:00.000000000&#x27;, &#x27;2026-12-19T01:55:00.000000000&#x27;,&#x27;2026-12-19T02:15:00.000000000&#x27;, &#x27;2026-12-19T02:35:00.000000000&#x27;,&#x27;2026-12-19T02:55:00.000000000&#x27;, &#x27;2026-12-19T03:15:00.000000000&#x27;,&#x27;2026-12-19T03:35:00.000000000&#x27;, &#x27;2026-12-19T03:55:00.000000000&#x27;],dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-8f4f9907-a73d-4325-869c-29ab9e5c019b' class='xr-section-summary-in' type='checkbox' checked /><label for='section-8f4f9907-a73d-4325-869c-29ab9e5c019b' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(9)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-bd015a70-2b50-4890-be7b-3ac60f67ec98' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-bd015a70-2b50-4890-be7b-3ac60f67ec98' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-c26cf4b3-a2d2-49cb-98d9-9c6aa59f5521' class='xr-all-data-in' type='checkbox'><label for='data-all-c26cf4b3-a2d2-49cb-98d9-9c6aa59f5521' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>dew_point</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-ea31c2be-c37b-41ea-aa4c-7fc420b4e548' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-ea31c2be-c37b-41ea-aa4c-7fc420b4e548' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-9bd6e7ab-3837-47a7-9b0f-3de9159a77c7' class='xr-var-data-in' type='checkbox'><label for='data-9bd6e7ab-3837-47a7-9b0f-3de9159a77c7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Dewpoint in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Dewpoint</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>precipitation</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-91c18a1b-da67-4ee7-97b2-e39795135fb6' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-91c18a1b-da67-4ee7-97b2-e39795135fb6' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-4b1dcc6b-e197-40c4-a9cb-dfd127c7ee0a' class='xr-var-data-in' type='checkbox'><label for='data-4b1dcc6b-e197-40c4-a9cb-dfd127c7ee0a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>One Hour Precipitation in Inches</dd><dt><span>standard_name</span></dt><dd>Precipitation</dd><dt><span>units</span></dt><dd>inches</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pressure</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-b3961169-e96b-4cec-9bd5-f7c4ceb9a7e3' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-b3961169-e96b-4cec-9bd5-f7c4ceb9a7e3' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-2e9275bc-d1b8-409c-ad26-41e3c269ff25' class='xr-var-data-in' type='checkbox'><label for='data-2e9275bc-d1b8-409c-ad26-41e3c269ff25' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Pressure in inHg</dd><dt><span>standard_name</span></dt><dd>Pressure</dd><dt><span>units</span></dt><dd>inHg</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>relative_humidity</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-c03389b5-b0a6-4a0a-89b2-b36d7cea7536' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-c03389b5-b0a6-4a0a-89b2-b36d7cea7536' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-436fcef7-4e1e-4062-8255-efea99d11dfc' class='xr-var-data-in' type='checkbox'><label for='data-436fcef7-4e1e-4062-8255-efea99d11dfc' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Relative humidity in Percent</dd><dt><span>standard_name</span></dt><dd>Relative Humidity</dd><dt><span>units</span></dt><dd>percent</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>temperature</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-c61daf85-e72b-4678-a335-c16840b0e7b7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-c61daf85-e72b-4678-a335-c16840b0e7b7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6697db5e-6678-4059-ad71-ea389eacb368' class='xr-var-data-in' type='checkbox'><label for='data-6697db5e-6678-4059-ad71-ea389eacb368' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Temperature in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Temperature</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>visibility</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-991ec67a-7424-4e43-9a57-060b7dfa4446' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-991ec67a-7424-4e43-9a57-060b7dfa4446' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-bb126437-1408-438c-814f-b0d179626eb6' class='xr-var-data-in' type='checkbox'><label for='data-bb126437-1408-438c-814f-b0d179626eb6' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Visibility in Miles</dd><dt><span>standard_name</span></dt><dd>Visibility</dd><dt><span>units</span></dt><dd>miles</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_direction</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-af7a7c62-9da2-449c-973c-6f3bd762b2af' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-af7a7c62-9da2-449c-973c-6f3bd762b2af' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c1b86354-613b-4a0a-b1d5-628e0f5c8e91' class='xr-var-data-in' type='checkbox'><label for='data-c1b86354-613b-4a0a-b1d5-628e0f5c8e91' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Direction in Degrees</dd><dt><span>standard_name</span></dt><dd>Wind Direction</dd><dt><span>units</span></dt><dd>degrees</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_gust</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-cede3149-3def-4bc8-bf7e-25426e083474' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-cede3149-3def-4bc8-bf7e-25426e083474' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0b366a81-955c-4f85-9006-61562bfe3ff4' class='xr-var-data-in' type='checkbox'><label for='data-0b366a81-955c-4f85-9006-61562bfe3ff4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Gust in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Gust</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_speed</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e3fbd836-5e1e-4b73-b69e-0d928e96f3ec' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e3fbd836-5e1e-4b73-b69e-0d928e96f3ec' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d032dafe-6e25-450e-ac2a-bbbed3ae4ce3' class='xr-var-data-in' type='checkbox'><label for='data-d032dafe-6e25-450e-ac2a-bbbed3ae4ce3' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Speed in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Speed</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[200 values with dtype=float64]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-1c221b24-0c5b-40d8-8398-0d0d184ffdd9' class='xr-section-summary-in' type='checkbox' checked /><label for='section-1c221b24-0c5b-40d8-8398-0d0d184ffdd9' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>station</span></dt><dd>BDU</dd><dt><span>country</span></dt><dd>US</dd><dt><span>timezone</span></dt><dd>America/Denver</dd><dt><span>latitude</span></dt><dd>40.0394</dd><dt><span>longitude</span></dt><dd>-105.2258</dd><dt><span>elevation</span></dt><dd>1612.0</dd></dl></div></li></ul></div></div><div class='xr-group-box'><div class='xr-group-box-vline' style='height: 100%'></div><div class='xr-group-box-hline'></div><div class='xr-group-box-contents'><input id='group-ddc1bf86-59f1-4d10-a257-a67ed3dabb20' type='checkbox' checked /><label for='group-ddc1bf86-59f1-4d10-a257-a67ed3dabb20' title='Expand/collapse group'>/DEN<span>(16)</span></label><ul class='xr-sections'><li class='xr-section-item'><input id='section-d38c4dcc-2c09-43b0-ad50-ad3203b05327' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-d38c4dcc-2c09-43b0-ad50-ad3203b05327' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 70</li></ul></div></li><li class='xr-section-item'><input id='section-809fbb3c-b8c8-4650-bb53-dc6d0c338f23' class='xr-section-summary-in' type='checkbox' checked /><label for='section-809fbb3c-b8c8-4650-bb53-dc6d0c338f23' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-e3780447-5d8e-41c8-af0a-e3388b863a7e' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-e3780447-5d8e-41c8-af0a-e3388b863a7e' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-1610e5ca-47c7-4b6c-95a4-858a9e68fb22' class='xr-all-data-in' type='checkbox'><label for='data-all-1610e5ca-47c7-4b6c-95a4-858a9e68fb22' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2026-12-16T04:53:00 ... 2026-12-...</div><input id='attrs-4b6057c8-af60-40c8-9442-df8a3654f733' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-4b6057c8-af60-40c8-9442-df8a3654f733' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b5197c86-8b7a-4948-9427-d1e8a79dd05b' class='xr-var-data-in' type='checkbox'><label for='data-b5197c86-8b7a-4948-9427-d1e8a79dd05b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Timestamp of each ping</dd><dt><span>standard_name</span></dt><dd>time</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2026-12-16T04:53:00.000000000&#x27;, &#x27;2026-12-16T05:53:00.000000000&#x27;,&#x27;2026-12-16T06:46:00.000000000&#x27;, &#x27;2026-12-16T06:53:00.000000000&#x27;,&#x27;2026-12-16T07:53:00.000000000&#x27;, &#x27;2026-12-16T08:53:00.000000000&#x27;,&#x27;2026-12-16T09:53:00.000000000&#x27;, &#x27;2026-12-16T10:53:00.000000000&#x27;,&#x27;2026-12-16T11:53:00.000000000&#x27;, &#x27;2026-12-16T12:53:00.000000000&#x27;,&#x27;2026-12-16T13:53:00.000000000&#x27;, &#x27;2026-12-16T14:53:00.000000000&#x27;,&#x27;2026-12-16T15:53:00.000000000&#x27;, &#x27;2026-12-16T16:53:00.000000000&#x27;,&#x27;2026-12-16T17:53:00.000000000&#x27;, &#x27;2026-12-16T18:53:00.000000000&#x27;,&#x27;2026-12-16T19:53:00.000000000&#x27;, &#x27;2026-12-16T20:53:00.000000000&#x27;,&#x27;2026-12-16T21:53:00.000000000&#x27;, &#x27;2026-12-17T01:53:00.000000000&#x27;,&#x27;2026-12-17T02:53:00.000000000&#x27;, &#x27;2026-12-17T03:53:00.000000000&#x27;,&#x27;2026-12-17T04:53:00.000000000&#x27;, &#x27;2026-12-17T05:53:00.000000000&#x27;,&#x27;2026-12-17T06:53:00.000000000&#x27;, &#x27;2026-12-17T07:53:00.000000000&#x27;,&#x27;2026-12-17T08:53:00.000000000&#x27;, &#x27;2026-12-17T09:53:00.000000000&#x27;,&#x27;2026-12-17T10:53:00.000000000&#x27;, &#x27;2026-12-17T11:53:00.000000000&#x27;,&#x27;2026-12-17T12:53:00.000000000&#x27;, &#x27;2026-12-17T13:53:00.000000000&#x27;,&#x27;2026-12-17T14:53:00.000000000&#x27;, &#x27;2026-12-17T15:53:00.000000000&#x27;,&#x27;2026-12-17T16:53:00.000000000&#x27;, &#x27;2026-12-17T17:53:00.000000000&#x27;,&#x27;2026-12-17T18:53:00.000000000&#x27;, &#x27;2026-12-17T19:53:00.000000000&#x27;,&#x27;2026-12-17T20:53:00.000000000&#x27;, &#x27;2026-12-17T21:53:00.000000000&#x27;,&#x27;2026-12-17T22:53:00.000000000&#x27;, &#x27;2026-12-17T23:53:00.000000000&#x27;,&#x27;2026-12-18T00:53:00.000000000&#x27;, &#x27;2026-12-18T01:53:00.000000000&#x27;,&#x27;2026-12-18T02:53:00.000000000&#x27;, &#x27;2026-12-18T03:53:00.000000000&#x27;,&#x27;2026-12-18T04:53:00.000000000&#x27;, &#x27;2026-12-18T05:53:00.000000000&#x27;,&#x27;2026-12-18T06:53:00.000000000&#x27;, &#x27;2026-12-18T07:53:00.000000000&#x27;,&#x27;2026-12-18T08:53:00.000000000&#x27;, &#x27;2026-12-18T09:53:00.000000000&#x27;,&#x27;2026-12-18T10:53:00.000000000&#x27;, &#x27;2026-12-18T11:53:00.000000000&#x27;,&#x27;2026-12-18T12:53:00.000000000&#x27;, &#x27;2026-12-18T13:53:00.000000000&#x27;,&#x27;2026-12-18T14:53:00.000000000&#x27;, &#x27;2026-12-18T15:53:00.000000000&#x27;,&#x27;2026-12-18T16:53:00.000000000&#x27;, &#x27;2026-12-18T17:53:00.000000000&#x27;,&#x27;2026-12-18T18:53:00.000000000&#x27;, &#x27;2026-12-18T19:53:00.000000000&#x27;,&#x27;2026-12-18T20:53:00.000000000&#x27;, &#x27;2026-12-18T21:53:00.000000000&#x27;,&#x27;2026-12-18T22:53:00.000000000&#x27;, &#x27;2026-12-18T23:53:00.000000000&#x27;,&#x27;2026-12-19T00:53:00.000000000&#x27;, &#x27;2026-12-19T01:53:00.000000000&#x27;,&#x27;2026-12-19T02:53:00.000000000&#x27;, &#x27;2026-12-19T03:53:00.000000000&#x27;],dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-f3ea0964-bd2d-4d7e-92cc-fb011148214b' class='xr-section-summary-in' type='checkbox' checked /><label for='section-f3ea0964-bd2d-4d7e-92cc-fb011148214b' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(9)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-0fc340a4-2f59-4ed9-bdec-4b3213cf2245' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-0fc340a4-2f59-4ed9-bdec-4b3213cf2245' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-eb59e5c1-642d-4704-b51d-d7afa73aee55' class='xr-all-data-in' type='checkbox'><label for='data-all-eb59e5c1-642d-4704-b51d-d7afa73aee55' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>dew_point</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-178a8b52-d8ea-489e-92c9-8529d10ec3f7' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-178a8b52-d8ea-489e-92c9-8529d10ec3f7' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-90b09da0-9ab1-40ec-bb3c-b58eb6b11cb4' class='xr-var-data-in' type='checkbox'><label for='data-90b09da0-9ab1-40ec-bb3c-b58eb6b11cb4' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Dewpoint in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Dewpoint</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>precipitation</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-58c41b95-9c57-474c-90ff-076cceacac67' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-58c41b95-9c57-474c-90ff-076cceacac67' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-d0a8e2b9-915e-4997-959b-9c43dbe6e7da' class='xr-var-data-in' type='checkbox'><label for='data-d0a8e2b9-915e-4997-959b-9c43dbe6e7da' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>One Hour Precipitation in Inches</dd><dt><span>standard_name</span></dt><dd>Precipitation</dd><dt><span>units</span></dt><dd>inches</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pressure</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-5d02d2e6-85c1-48b8-87ca-25eff8422183' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-5d02d2e6-85c1-48b8-87ca-25eff8422183' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-789ef7b2-8b58-4c38-ab21-8510bd12449a' class='xr-var-data-in' type='checkbox'><label for='data-789ef7b2-8b58-4c38-ab21-8510bd12449a' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Pressure in inHg</dd><dt><span>standard_name</span></dt><dd>Pressure</dd><dt><span>units</span></dt><dd>inHg</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>relative_humidity</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-0e7dca39-46a0-404c-af18-459ec7c5d6dd' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-0e7dca39-46a0-404c-af18-459ec7c5d6dd' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-62ac6f89-533a-4770-9034-27e5863e2a6e' class='xr-var-data-in' type='checkbox'><label for='data-62ac6f89-533a-4770-9034-27e5863e2a6e' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Relative humidity in Percent</dd><dt><span>standard_name</span></dt><dd>Relative Humidity</dd><dt><span>units</span></dt><dd>percent</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>temperature</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-2baa113a-c657-4d46-bc8c-c6559cd708c1' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-2baa113a-c657-4d46-bc8c-c6559cd708c1' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-11ef99db-447a-411f-a599-3681bc398de7' class='xr-var-data-in' type='checkbox'><label for='data-11ef99db-447a-411f-a599-3681bc398de7' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Temperature in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Temperature</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>visibility</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-f3248221-0e6f-4d2f-879d-5198894fb0ac' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-f3248221-0e6f-4d2f-879d-5198894fb0ac' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c6a4cad1-6ecc-4f3e-9153-3fb928c3bd63' class='xr-var-data-in' type='checkbox'><label for='data-c6a4cad1-6ecc-4f3e-9153-3fb928c3bd63' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Visibility in Miles</dd><dt><span>standard_name</span></dt><dd>Visibility</dd><dt><span>units</span></dt><dd>miles</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_direction</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-f20552de-48c8-48bf-887b-7ce9e2d10fc2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-f20552de-48c8-48bf-887b-7ce9e2d10fc2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0ac85c3e-a930-4fa1-85eb-a2db9e346521' class='xr-var-data-in' type='checkbox'><label for='data-0ac85c3e-a930-4fa1-85eb-a2db9e346521' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Direction in Degrees</dd><dt><span>standard_name</span></dt><dd>Wind Direction</dd><dt><span>units</span></dt><dd>degrees</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_gust</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-081d3f57-ab1a-4d2f-a01a-b42d33ebd5c2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-081d3f57-ab1a-4d2f-a01a-b42d33ebd5c2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-6a68ba10-3ca5-4f1c-8d0e-25b964a6442d' class='xr-var-data-in' type='checkbox'><label for='data-6a68ba10-3ca5-4f1c-8d0e-25b964a6442d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Gust in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Gust</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_speed</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-a9bd9b8c-5292-436f-849b-d03a22ac82c2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-a9bd9b8c-5292-436f-849b-d03a22ac82c2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-0c7987f0-2ae8-4d54-8ff3-842d4723f2e9' class='xr-var-data-in' type='checkbox'><label for='data-0c7987f0-2ae8-4d54-8ff3-842d4723f2e9' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Speed in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Speed</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-ce7b7e03-eb4a-411b-8393-4a23fca86ff3' class='xr-section-summary-in' type='checkbox' checked /><label for='section-ce7b7e03-eb4a-411b-8393-4a23fca86ff3' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>station</span></dt><dd>DEN</dd><dt><span>country</span></dt><dd>US</dd><dt><span>timezone</span></dt><dd>America/Denver</dd><dt><span>latitude</span></dt><dd>39.8328</dd><dt><span>longitude</span></dt><dd>-104.6575</dd><dt><span>elevation</span></dt><dd>1656.0</dd></dl></div></li></ul></div></div><div class='xr-group-box'><div class='xr-group-box-vline' style='height: 1.2em'></div><div class='xr-group-box-hline'></div><div class='xr-group-box-contents'><input id='group-8efdd077-6ef5-4365-b7b6-6add878d119b' type='checkbox' checked /><label for='group-8efdd077-6ef5-4365-b7b6-6add878d119b' title='Expand/collapse group'>/DRO<span>(16)</span></label><ul class='xr-sections'><li class='xr-section-item'><input id='section-4d0c6963-0c29-4ad9-a2f8-042b0f798890' class='xr-section-summary-in' type='checkbox' disabled /><label for='section-4d0c6963-0c29-4ad9-a2f8-042b0f798890' class='xr-section-summary'>Dimensions:</label><div class='xr-section-inline-details'><ul class='xr-dim-list'><li><span class='xr-has-index'>time</span>: 70</li></ul></div></li><li class='xr-section-item'><input id='section-be562c0a-f428-41e9-bf25-9bb5e5ed05a0' class='xr-section-summary-in' type='checkbox' checked /><label for='section-be562c0a-f428-41e9-bf25-9bb5e5ed05a0' class='xr-section-summary' title='Expand/collapse section'>Coordinates: <span>(1)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-c2e6d1f9-047d-4c5f-b471-73a3895d82f1' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-c2e6d1f9-047d-4c5f-b471-73a3895d82f1' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-914e30d5-a36c-4e9a-a5bf-559eed1f28d5' class='xr-all-data-in' type='checkbox'><label for='data-all-914e30d5-a36c-4e9a-a5bf-559eed1f28d5' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span class='xr-has-index'>time</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>datetime64[ns]</div><div class='xr-var-preview xr-preview'>2026-12-16T04:53:00 ... 2026-12-...</div><input id='attrs-d5810139-5d4a-4e2d-9905-d68f977cd1b9' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-d5810139-5d4a-4e2d-9905-d68f977cd1b9' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-e6b833da-963b-4541-aaa3-0aa7886033b6' class='xr-var-data-in' type='checkbox'><label for='data-e6b833da-963b-4541-aaa3-0aa7886033b6' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Timestamp of each ping</dd><dt><span>standard_name</span></dt><dd>time</dd></dl></div><div class='xr-var-data'><pre>array([&#x27;2026-12-16T04:53:00.000000000&#x27;, &#x27;2026-12-16T05:53:00.000000000&#x27;,&#x27;2026-12-16T06:53:00.000000000&#x27;, &#x27;2026-12-16T07:53:00.000000000&#x27;,&#x27;2026-12-16T08:53:00.000000000&#x27;, &#x27;2026-12-16T09:53:00.000000000&#x27;,&#x27;2026-12-16T10:53:00.000000000&#x27;, &#x27;2026-12-16T11:53:00.000000000&#x27;,&#x27;2026-12-16T12:53:00.000000000&#x27;, &#x27;2026-12-16T13:53:00.000000000&#x27;,&#x27;2026-12-16T14:53:00.000000000&#x27;, &#x27;2026-12-16T15:30:00.000000000&#x27;,&#x27;2026-12-16T15:53:00.000000000&#x27;, &#x27;2026-12-16T16:53:00.000000000&#x27;,&#x27;2026-12-16T17:53:00.000000000&#x27;, &#x27;2026-12-16T18:53:00.000000000&#x27;,&#x27;2026-12-16T19:53:00.000000000&#x27;, &#x27;2026-12-16T20:53:00.000000000&#x27;,&#x27;2026-12-16T21:53:00.000000000&#x27;, &#x27;2026-12-17T01:53:00.000000000&#x27;,&#x27;2026-12-17T02:53:00.000000000&#x27;, &#x27;2026-12-17T03:53:00.000000000&#x27;,&#x27;2026-12-17T04:53:00.000000000&#x27;, &#x27;2026-12-17T05:53:00.000000000&#x27;,&#x27;2026-12-17T06:53:00.000000000&#x27;, &#x27;2026-12-17T07:53:00.000000000&#x27;,&#x27;2026-12-17T08:53:00.000000000&#x27;, &#x27;2026-12-17T09:53:00.000000000&#x27;,&#x27;2026-12-17T10:53:00.000000000&#x27;, &#x27;2026-12-17T11:53:00.000000000&#x27;,&#x27;2026-12-17T12:53:00.000000000&#x27;, &#x27;2026-12-17T13:53:00.000000000&#x27;,&#x27;2026-12-17T14:53:00.000000000&#x27;, &#x27;2026-12-17T15:53:00.000000000&#x27;,&#x27;2026-12-17T16:53:00.000000000&#x27;, &#x27;2026-12-17T17:53:00.000000000&#x27;,&#x27;2026-12-17T18:53:00.000000000&#x27;, &#x27;2026-12-17T19:53:00.000000000&#x27;,&#x27;2026-12-17T20:53:00.000000000&#x27;, &#x27;2026-12-17T21:53:00.000000000&#x27;,&#x27;2026-12-17T22:53:00.000000000&#x27;, &#x27;2026-12-17T23:53:00.000000000&#x27;,&#x27;2026-12-18T00:53:00.000000000&#x27;, &#x27;2026-12-18T01:53:00.000000000&#x27;,&#x27;2026-12-18T02:53:00.000000000&#x27;, &#x27;2026-12-18T03:53:00.000000000&#x27;,&#x27;2026-12-18T04:53:00.000000000&#x27;, &#x27;2026-12-18T05:53:00.000000000&#x27;,&#x27;2026-12-18T06:53:00.000000000&#x27;, &#x27;2026-12-18T07:53:00.000000000&#x27;,&#x27;2026-12-18T08:53:00.000000000&#x27;, &#x27;2026-12-18T09:53:00.000000000&#x27;,&#x27;2026-12-18T10:53:00.000000000&#x27;, &#x27;2026-12-18T11:53:00.000000000&#x27;,&#x27;2026-12-18T12:53:00.000000000&#x27;, &#x27;2026-12-18T13:53:00.000000000&#x27;,&#x27;2026-12-18T14:53:00.000000000&#x27;, &#x27;2026-12-18T15:53:00.000000000&#x27;,&#x27;2026-12-18T16:53:00.000000000&#x27;, &#x27;2026-12-18T17:53:00.000000000&#x27;,&#x27;2026-12-18T18:53:00.000000000&#x27;, &#x27;2026-12-18T19:53:00.000000000&#x27;,&#x27;2026-12-18T20:53:00.000000000&#x27;, &#x27;2026-12-18T21:53:00.000000000&#x27;,&#x27;2026-12-18T22:53:00.000000000&#x27;, &#x27;2026-12-18T23:53:00.000000000&#x27;,&#x27;2026-12-19T00:53:00.000000000&#x27;, &#x27;2026-12-19T01:53:00.000000000&#x27;,&#x27;2026-12-19T02:53:00.000000000&#x27;, &#x27;2026-12-19T03:53:00.000000000&#x27;],dtype=&#x27;datetime64[ns]&#x27;)</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-49bac601-5369-4281-bdc8-05fec1b6f2f5' class='xr-section-summary-in' type='checkbox' checked /><label for='section-49bac601-5369-4281-bdc8-05fec1b6f2f5' class='xr-section-summary' title='Expand/collapse section'>Data variables: <span>(9)</span></label><div class='xr-section-inline-details xr-has-toggle-all'></div><input id='attrs-all-e6b6bdfb-92ea-45cf-b2e6-1abf977017f3' class='xr-all-attrs-in' type='checkbox'><label for='attrs-all-e6b6bdfb-92ea-45cf-b2e6-1abf977017f3' title='Show/Hide all attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-all-159345c4-7e78-48e7-8e48-6dd02df210bb' class='xr-all-data-in' type='checkbox'><label for='data-all-159345c4-7e78-48e7-8e48-6dd02df210bb' title='Show/Hide all data reprs'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-section-details'><ul class='xr-var-list'><li class='xr-var-item'><div class='xr-var-name'><span>dew_point</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-bd579146-5d24-4f7b-a74e-3aed2240267e' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-bd579146-5d24-4f7b-a74e-3aed2240267e' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-fa46c30e-9dd6-45a5-bbfc-de8333887139' class='xr-var-data-in' type='checkbox'><label for='data-fa46c30e-9dd6-45a5-bbfc-de8333887139' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Dewpoint in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Dewpoint</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>precipitation</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-59e0ce04-4b6b-40fd-91af-f84ddeae0a83' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-59e0ce04-4b6b-40fd-91af-f84ddeae0a83' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b489b6b9-ce5f-488e-8adb-9b37bed43ea2' class='xr-var-data-in' type='checkbox'><label for='data-b489b6b9-ce5f-488e-8adb-9b37bed43ea2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>One Hour Precipitation in Inches</dd><dt><span>standard_name</span></dt><dd>Precipitation</dd><dt><span>units</span></dt><dd>inches</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>pressure</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-fb138a43-4a34-4e01-ad6b-bb0bc4269e77' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-fb138a43-4a34-4e01-ad6b-bb0bc4269e77' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-038bd4b8-29d0-4eec-a842-c139f65276f2' class='xr-var-data-in' type='checkbox'><label for='data-038bd4b8-29d0-4eec-a842-c139f65276f2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Pressure in inHg</dd><dt><span>standard_name</span></dt><dd>Pressure</dd><dt><span>units</span></dt><dd>inHg</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>relative_humidity</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-7268560e-0656-4707-b703-0bdac89a6457' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7268560e-0656-4707-b703-0bdac89a6457' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-c57bd617-736f-4081-9fa8-f5acb26c10dd' class='xr-var-data-in' type='checkbox'><label for='data-c57bd617-736f-4081-9fa8-f5acb26c10dd' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Relative humidity in Percent</dd><dt><span>standard_name</span></dt><dd>Relative Humidity</dd><dt><span>units</span></dt><dd>percent</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>temperature</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-931d505d-45ad-43c0-8598-8e37b3c57dac' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-931d505d-45ad-43c0-8598-8e37b3c57dac' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-b136146d-9158-4917-8af1-c8ef731a6ca2' class='xr-var-data-in' type='checkbox'><label for='data-b136146d-9158-4917-8af1-c8ef731a6ca2' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Temperature in Fahrenheit</dd><dt><span>standard_name</span></dt><dd>Temperature</dd><dt><span>units</span></dt><dd>degF</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>visibility</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-7f4f51db-311f-4398-8345-1bb855b37616' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-7f4f51db-311f-4398-8345-1bb855b37616' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-5a04c4e5-7c1c-4170-a8ef-56b200d0c173' class='xr-var-data-in' type='checkbox'><label for='data-5a04c4e5-7c1c-4170-a8ef-56b200d0c173' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Visibility in Miles</dd><dt><span>standard_name</span></dt><dd>Visibility</dd><dt><span>units</span></dt><dd>miles</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_direction</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-e23c3691-a66c-4567-bd72-69cb6be19c86' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-e23c3691-a66c-4567-bd72-69cb6be19c86' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-f1ca124f-4f07-4b77-a032-43fa2792905b' class='xr-var-data-in' type='checkbox'><label for='data-f1ca124f-4f07-4b77-a032-43fa2792905b' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Direction in Degrees</dd><dt><span>standard_name</span></dt><dd>Wind Direction</dd><dt><span>units</span></dt><dd>degrees</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_gust</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-57d577c7-326a-4f67-abd5-380e33d79cd2' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-57d577c7-326a-4f67-abd5-380e33d79cd2' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-df6bf013-65b7-4192-914c-a7cc88c74186' class='xr-var-data-in' type='checkbox'><label for='data-df6bf013-65b7-4192-914c-a7cc88c74186' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Gust in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Gust</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li><li class='xr-var-item'><div class='xr-var-name'><span>wind_speed</span></div><div class='xr-var-dims'>(time)</div><div class='xr-var-dtype'>float64</div><div class='xr-var-preview xr-preview'>...</div><input id='attrs-546eba48-e8a0-4735-a632-9f7490eecec6' class='xr-var-attrs-in' type='checkbox' ><label for='attrs-546eba48-e8a0-4735-a632-9f7490eecec6' title='Show/Hide attributes'><svg class='icon xr-icon-file-text2'><use xlink:href='#icon-file-text2'></use></svg></label><input id='data-1e925092-b8fe-4664-82c8-d083d58bcb4d' class='xr-var-data-in' type='checkbox'><label for='data-1e925092-b8fe-4664-82c8-d083d58bcb4d' title='Show/Hide data repr'><svg class='icon xr-icon-database'><use xlink:href='#icon-database'></use></svg></label><div class='xr-var-attrs'><dl class='xr-attrs'><dt><span>long_name</span></dt><dd>Wind Speed in Knots</dd><dt><span>standard_name</span></dt><dd>Wind Speed</dd><dt><span>units</span></dt><dd>knots</dd></dl></div><div class='xr-var-data'><pre>[70 values with dtype=float64]</pre></div></li></ul></div></li><li class='xr-section-item'><input id='section-8d1aca71-1f05-4cf9-8919-15356145bf8f' class='xr-section-summary-in' type='checkbox' checked /><label for='section-8d1aca71-1f05-4cf9-8919-15356145bf8f' class='xr-section-summary' title='Expand/collapse section'>Attributes: <span>(6)</span></label><div class='xr-section-inline-details'></div><div class='xr-section-details'><dl class='xr-attrs'><dt><span>station</span></dt><dd>DRO</dd><dt><span>country</span></dt><dd>US</dd><dt><span>timezone</span></dt><dd>America/Denver</dd><dt><span>latitude</span></dt><dd>37.1515</dd><dt><span>longitude</span></dt><dd>-107.7538</dd><dt><span>elevation</span></dt><dd>2038.0</dd></dl></div></li></ul></div></div></div></li></ul></div></div>
